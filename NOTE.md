@@ -23,3 +23,30 @@ A Marathi message requires approximately 4.63 times as many tokens as an English
 **6. One thing in your results that surprised you?**
 
 I was surprised that Hindi and Marathi, despite sharing the same Devanagari script, have noticeably different fertility values (4.75 vs 6.73). Their bytes per token are almost identical, yet Marathi requires more tokens per sentence. This suggests that tokenizer efficiency depends not just on the script but also on language-specific word patterns and tokenization behaviour.
+
+
+## Stretch Goal A: Training a Custom Marathi Tokenizer
+
+I trained a custom SentencePiece BPE tokenizer using Marathi Wikipedia text.
+
+- Articles collected: **30,000**
+- Text chunks generated: **56,023**
+- Vocabulary size: **8,000**
+- Algorithm: **Byte Pair Encoding (BPE)**
+- Character coverage: **0.9995**
+- Evaluation dataset: The same **200 Marathi FLORES sentences** used for the baseline evaluation.
+
+### Results
+
+| Metric | Qwen2.5-0.5B | Custom Marathi BPE |
+|---|---:|---:|
+| Tokens per sentence | 130.92 | **37.34** |
+| Fertility | 6.73 | **1.92** |
+| Bytes per token | 2.79 | **9.78** |
+| Fragment share | 57.36% | **0.00%** |
+
+The custom tokenizer reduced the average number of tokens per sentence by approximately **71.5%** compared with Qwen.
+
+This demonstrates that a tokenizer trained specifically on Marathi text can learn more suitable subword units and represent Marathi text more compactly.
+
+However, this experiment measures tokenization efficiency only. It does not establish that a language model using this tokenizer would have better Marathi understanding or generation quality. That would require training or adapting a model and evaluating its downstream performance.
